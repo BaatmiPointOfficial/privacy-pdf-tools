@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafePDF Studio - 100% प्राइवेसी-फर्स्ट PDF टूल्स (No Upload)</title>
+  <!-- Google Fonts: Mukta -->
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- pdf-lib CDN (100% Client-side PDF processing) -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <style>
+    :root {
+      --primary: #0388fc;
+      --accent: #fcba03;
+      --cyan: #1ECBE1;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Mukta', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 1.8rem; font-weight: 700; }
+    header h1 span { color: var(--accent); }
+    .privacy-badge {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(30, 203, 225, 0.15);
+      border: 1px solid var(--cyan);
+      color: #e0f2fe;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+    }
+
+    /* Main Container */
+    .container { max-width: 850px; margin: 24px auto; padding: 0 16px; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 12px 16px;
+      border: 2px solid #cbd5e1;
+      background: var(--card);
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(3, 136, 252, 0.3);
+    }
+
+    /* Tool Card */
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      display: none;
+    }
+    .card.active { display: block; }
+    .card h2 { font-size: 1.4rem; margin-bottom: 6px; color: #0f172a; }
+    .card p.desc { color: var(--muted); margin-bottom: 18px; font-size: 0.98rem; }
+
+    /* Upload Box */
+    .upload-box {
+      border: 2px dashed var(--primary);
+      background: #f0f7ff;
+      border-radius: 12px;
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-bottom: 16px;
+    }
+    .upload-box:hover { background: #e0f0ff; }
+    .upload-box input { display: none; }
+    .upload-icon { font-size: 2.2rem; display: block; margin-bottom: 6px; }
+
+    /* Inputs & File List */
+    .file-list {
+      margin: 12px 0;
+      font-size: 0.95rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      display: none;
+    }
+    .input-group { margin: 16px 0; }
+    .input-group label { display: block; font-weight: 600; margin-bottom: 6px; }
+    .input-group input[type="text"] {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    /* Action Button */
+    .action-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 10px;
+    }
+    .action-btn:hover { background: #026ec9; }
+    .action-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    .status {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 600;
+      color: #059669;
+    }
+
+    /* SEO & Info Section */
+    .info-section {
+      margin-top: 32px;
+      background: #fff;
+      padding: 22px;
+      border-radius: 14px;
+      border-left: 5px solid var(--accent);
+    }
+    .info-section h3 { margin-bottom: 10px; font-size: 1.25rem; }
+    .info-section ul { padding-left: 20px; color: #334155; }
+    .info-section li { margin-bottom: 6px; }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Safe<span>PDF</span> Studio</h1>
+    <div class="privacy-badge">🔒 100% सुरक्षित: आपकी फाइल किसी सर्वर पर अपलोड नहीं होती (Offline Processing)</div>
+  </header>
+
+  <div class="container">
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('merge', this)">📑 Merge PDF (जोड़ें)</button>
+      <button class="tab-btn" onclick="switchTab('extract', this)">✂️ Extract Pages (पेज निकालें)</button>
+      <button class="tab-btn" onclick="switchTab('img2pdf', this)">🖼️ Images to PDF (फोटो से PDF)</button>
+    </div>
+
+    <!-- 1. MERGE PDF -->
+    <div id="merge" class="card active">
+      <h2>कई PDF फाइलों को एक साथ जोड़ें (Merge PDF)</h2>
+      <p class="desc">दो या उससे अधिक PDF फाइलें चुनें। सब कुछ आपके ब्राउज़र में ही जुड़ेगा।</p>
+      
+      <label class="upload-box">
+        <span class="upload-icon">📂</span>
+        <strong>यहाँ क्लिक करके PDF फाइलें चुनें</strong> (एक से ज़्यादा चुन सकते हैं)
+        <input type="file" id="mergeInput" accept="application/pdf" multiple onchange="showFiles('mergeInput', 'mergeList')">
+      </label>
+      <div id="mergeList" class="file-list"></div>
+
+      <button class="action-btn" onclick="mergePDFs()">⚡ PDF जोड़ें और डाउनलोड करें</button>
+      <div id="mergeStatus" class="status"></div>
+    </div>
+
+    <!-- 2. EXTRACT PAGES (CHAPTER EXTRACTOR) -->
+    <div id="extract" class="card">
+      <h2>PDF से जरूरी पेज निकालें (Chapter / Page Extractor)</h2>
+      <p class="desc">किसी बड़ी किताब या दस्तावेज़ की PDF में से सिर्फ जरूरी पेज अलग करके नई PDF बनाएं।</p>
+      
+      <label class="upload-box">
+        <span class="upload-icon">📄</span>
+        <strong>एक PDF फाइल चुनें</strong>
+        <input type="file" id="extractInput" accept="application/pdf" onchange="loadPdfPageCount()">
+      </label>
+      <div id="extractList" class="file-list"></div>
+
+      <div class="input-group">
+        <label for="pageRange">कौन से पेज चाहिए? (उदाहरण: 1-3, 5, 8-10)</label>
+        <input type="text" id="pageRange" placeholder="जैसे: 1-5 या 2, 4, 7-9">
+      </div>
+
+      <button class="action-btn" onclick="extractPages()">✂️ चुने हुए पेज डाउनलोड करें</button>
+      <div id="extractStatus" class="status"></div>
+    </div>
+
+    <!-- 3. IMAGES TO PDF -->
+    <div id="img2pdf" class="card">
+      <h2>फोटो (JPG / PNG) को PDF में बदलें</h2>
+      <p class="desc">मोबाइल से खींचे गए डॉक्यूमेंट्स या नोट्स की फोटो को एक साफ PDF में बदलें।</p>
+      
+      <label class="upload-box">
+        <span class="upload-icon">🖼️</span>
+        <strong>फोटो चुनें (JPG या PNG)</strong>
+        <input type="file" id="imgInput" accept="image/jpeg, image/png" multiple onchange="showFiles('imgInput', 'imgList')">
+      </label>
+      <div id="imgList" class="file-list"></div>
+
+      <button class="action-btn" onclick="imagesToPDF()">📥 PDF बनाएं और डाउनलोड करें</button>
+      <div id="imgStatus" class="status"></div>
+    </div>
+
+    <!-- SEO Content Block -->
+    <div class="info-section">
+      <h3>हमारा PDF टूल बाकी वेबसाइट्स से अलग और सुरक्षित क्यों है?</h3>
+      <ul>
+        <li><strong>जीरो सर्वर अपलोड (100% Privacy):</strong> बैंक स्टेटमेंट, आधार/पैन कार्ड, या ऑफिस के गोपनीय दस्तावेज़ किसी बाहरी सर्वर पर नहीं जाते।</li>
+        <li><strong>सुपर-फास्ट प्रोसेसिंग:</strong> इंटरनेट पर फाइल अपलोड न होने के कारण 50MB की PDF भी 1 सेकंड में प्रोसेस हो जाती है।</li>
+        <li><strong>पूरी तरह मुफ्त और बिना वॉटरमार्क:</strong> डाउनलोड की गई PDF पर कोई अनावश्यक वॉटरमार्क नहीं लगता।</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 SafePDF Studio | 100% Client-Side Privacy-First PDF Utility
+  </footer>
+
+  <script>
+    const { PDFDocument } = PDFLib;
+
+    // Tab Switcher
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Show Selected Files
+    function showFiles(inputId, listId) {
+      const files = document.getElementById(inputId).files;
+      const listDiv = document.getElementById(listId);
+      if (files.length === 0) {
+        listDiv.style.display = 'none';
+        return;
+      }
+      let names = Array.from(files).map((f, i) => `${i + 1}. ${f.name} (${(f.size / 1024).toFixed(1)} KB)`).join('<br>');
+      listDiv.innerHTML = `<strong>चुनी गई फाइलें (${files.length}):</strong><br>${names}`;
+      listDiv.style.display = 'block';
+    }
+
+    // Download Helper
+    function downloadBlob(bytes, filename) {
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+    }
+
+    // 1. MERGE PDF LOGIC
+    async function mergePDFs() {
+      const files = document.getElementById('mergeInput').files;
+      const status = document.getElementById('mergeStatus');
+      if (files.length < 2) {
+        alert('कृपया जोड़ने के लिए कम से कम 2 PDF फाइलें चुनें।');
+        return;
+      }
+      status.innerText = 'प्रोसेस हो रहा है...';
+      try {
+        const mergedPdf = await PDFDocument.create();
+        for (const file of files) {
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await PDFDocument.load(arrayBuffer);
+          const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+          copiedPages.forEach((page) => mergedPdf.addPage(page));
+        }
+        const pdfBytes = await mergedPdf.save();
+        downloadBlob(pdfBytes, 'Merged_SafePDF.pdf');
+        status.innerText = '✅ सफलतापूर्वक जुड़ गई! डाउनलोड शुरू हो गया है।';
+      } catch (err) {
+        status.innerText = '❌ त्रुटि: कोई फाइल पासवर्ड प्रोटेक्टेड या करप्ट हो सकती है।';
+      }
+    }
+
+    // Load Total Pages for Extractor
+    let totalPdfPages = 0;
+    async function loadPdfPageCount() {
+      const file = document.getElementById('extractInput').files[0];
+      const listDiv = document.getElementById('extractList');
+      if (!file) return;
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await PDFDocument.load(arrayBuffer);
+      totalPdfPages = pdf.getPageCount();
+      listDiv.innerHTML = `<strong>फाइल:</strong> ${file.name} | <strong>कुल पेज:</strong> ${totalPdfPages}`;
+      listDiv.style.display = 'block';
+    }
+
+    // 2. EXTRACT PAGES LOGIC
+    async function extractPages() {
+      const file = document.getElementById('extractInput').files[0];
+      const rangeInput = document.getElementById('pageRange').value.trim();
+      const status = document.getElementById('extractStatus');
+
+      if (!file || !rangeInput) {
+        alert('कृपया PDF फाइल चुनें और पेज नंबर डालें (जैसे: 1-3, 5)');
+        return;
+      }
+
+      status.innerText = 'पेज निकाले जा रहे हैं...';
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const srcPdf = await PDFDocument.load(arrayBuffer);
+        const totalPages = srcPdf.getPageCount();
+        const pageIndices = new Set();
+
+        // Parse page ranges (e.g., "1-3, 5")
+        const parts = rangeInput.split(',');
+        for (let part of parts) {
+          part = part.trim();
+          if (part.includes('-')) {
+            const [start, end] = part.split('-').map(Number);
+            if (start && end && start <= end) {
+              for (let i = start; i <= Math.min(end, totalPages); i++) {
+                if (i >= 1) pageIndices.add(i - 1);
+              }
+            }
+          } else {
+            const pageNum = Number(part);
+            if (pageNum >= 1 && pageNum <= totalPages) {
+              pageIndices.add(pageNum - 1);
+            }
+          }
+        }
+
+        if (pageIndices.size === 0) {
+          alert(`कृपया 1 से ${totalPages} के बीच सही पेज नंबर डालें।`);
+          status.innerText = '';
+          return;
+        }
+
+        const newPdf = await PDFDocument.create();
+        const copiedPages = await newPdf.copyPages(srcPdf, Array.from(pageIndices));
+        copiedPages.forEach(p => newPdf.addPage(p));
+
+        const pdfBytes = await newPdf.save();
+        downloadBlob(pdfBytes, 'Extracted_Pages_SafePDF.pdf');
+        status.innerText = `✅ ${pageIndices.size} पेज सफलतापूर्वक निकाले गए!`;
+      } catch (err) {
+        status.innerText = '❌ त्रुटि: फाइल प्रोसेस नहीं हो सकी।';
+      }
+    }
+
+    // 3. IMAGES TO PDF LOGIC
+    async function imagesToPDF() {
+      const files = document.getElementById('imgInput').files;
+      const status = document.getElementById('imgStatus');
+      if (files.length === 0) {
+        alert('कृपया कम से कम एक फोटो चुनें।');
+        return;
+      }
+      status.innerText = 'फोटो से PDF बन रही है...';
+      try {
+        const pdfDoc = await PDFDocument.create();
+        for (const file of files) {
+          const bytes = await file.arrayBuffer();
+          let image;
+          if (file.type === 'image/jpeg') {
+            image = await pdfDoc.embedJpg(bytes);
+          } else if (file.type === 'image/png') {
+            image = await pdfDoc.embedPng(bytes);
+          } else {
+            continue;
+          }
+          const page = pdfDoc.addPage([image.width, image.height]);
+          page.drawImage(image, { x: 0, y: 0, width: image.width, height: image.height });
+        }
+        const pdfBytes = await pdfDoc.save();
+        downloadBlob(pdfBytes, 'Images_SafePDF.pdf');
+        status.innerText = '✅ PDF तैयार है और डाउनलोड हो गई है!';
+      } catch (err) {
+        status.innerText = '❌ त्रुटि: केवल JPG या PNG फोटो का उपयोग करें।';
+      }
+    }
+  </script>
+</body>
+</html>
