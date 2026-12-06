@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafePDF Studio - 100% प्राइवेसी-फर्स्ट PDF टूल्स</title>
+  <title>SafePDF Studio - प्रोफेशनल प्राइवेसी-फर्स्ट PDF टूल्स</title>
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -25,43 +25,41 @@
     header {
       background: #0f172a;
       color: #fff;
-      padding: 18px 16px;
+      padding: 16px;
       text-align: center;
       border-bottom: 3px solid var(--gold);
     }
-    header h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: 0.3px; }
+    header h1 { font-size: 1.65rem; font-weight: 700; }
     header h1 span { color: var(--gold); }
     .privacy-badge {
       display: inline-block;
-      margin-top: 6px;
+      margin-top: 5px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #cbd5e1;
-      padding: 3px 12px;
+      padding: 2px 12px;
       border-radius: 6px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
-    .container { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+    .container { max-width: 900px; margin: 20px auto; padding: 0 14px; }
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .tab-btn {
-      padding: 10px 12px;
+      padding: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       border-radius: 8px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
       color: var(--muted);
     }
-    .tab-btn:hover { border-color: #cbd5e1; color: var(--text); }
     .tab-btn.active {
       background: var(--primary);
       color: #fff;
@@ -72,31 +70,30 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 24px;
+      padding: 20px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.03);
       display: none;
     }
     .card.active { display: block; }
-    .card h2 { font-size: 1.3rem; margin-bottom: 4px; color: #0f172a; }
-    .card p.desc { color: var(--muted); margin-bottom: 18px; font-size: 0.95rem; }
+    .card h2 { font-size: 1.25rem; margin-bottom: 4px; color: #0f172a; }
+    .card p.desc { color: var(--muted); margin-bottom: 16px; font-size: 0.94rem; }
 
     .sober-upload {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 10px 14px;
+      padding: 9px 12px;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .sober-upload:hover { border-color: var(--accent); background: #f1f5f9; }
     .sober-upload input { display: none; }
     .upload-label-text {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       color: #334155;
       white-space: nowrap;
       overflow: hidden;
@@ -106,35 +103,31 @@
       background: #ffffff;
       border: 1px solid #cbd5e1;
       color: #0f172a;
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 6px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       flex-shrink: 0;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
-    .sober-upload:hover .browse-pill { border-color: var(--accent); color: var(--accent); }
 
     .file-list {
-      margin: 12px 0;
-      font-size: 0.92rem;
+      margin: 10px 0;
+      font-size: 0.9rem;
       background: #f8fafc;
-      padding: 10px 14px;
+      padding: 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      color: #334155;
       display: none;
     }
 
-    .input-group { margin: 14px 0; }
-    .input-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.95rem; }
-    .input-group input, .input-group select {
+    .input-group { margin: 12px 0; }
+    .input-group label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.94rem; }
+    .input-group input {
       width: 100%;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.98rem;
-      background: #fff;
+      font-size: 0.96rem;
     }
 
     .action-btn {
@@ -147,86 +140,115 @@
       font-size: 1.05rem;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 8px;
-      transition: background 0.2s;
+      margin-top: 10px;
     }
     .action-btn:hover { background: #0275d8; }
 
     .status {
-      margin-top: 12px;
+      margin-top: 10px;
       text-align: center;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: #059669;
     }
 
-    .editor-controls {
+    /* Pro Editor Controls */
+    .editor-toolbar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 10px;
       background: #f8fafc;
-      padding: 14px;
+      padding: 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .editor-controls label { font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 3px; color: #475569; }
-    .editor-controls input, .editor-controls select {
+    .editor-toolbar label { font-size: 0.82rem; font-weight: 600; display: block; margin-bottom: 2px; color: #475569; }
+    .editor-toolbar input, .editor-toolbar select {
       width: 100%;
-      padding: 7px 10px;
+      padding: 6px 8px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       background: #fff;
     }
-    .canvas-wrapper {
-      position: relative;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      overflow: auto;
-      max-height: 520px;
-      background: #e2e8f0;
-      text-align: center;
-      padding: 12px;
+    .add-item-btn {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      align-self: end;
     }
-    #pdfCanvas {
-      background: #fff;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-      cursor: crosshair;
-      max-width: 100%;
-      height: auto;
-    }
+    .add-item-btn:hover { background: #1e293b; }
+
     .page-nav {
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       margin: 10px 0;
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 8px;
     }
     .small-btn {
-      padding: 5px 12px;
+      padding: 5px 11px;
       background: #334155;
       color: #fff;
       border: none;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
     }
     .small-btn.danger { background: #dc2626; }
 
-    .info-section {
-      margin-top: 24px;
+    .hint-bar {
+      font-size: 0.86rem;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: auto;
+      max-height: 560px;
+      background: #cbd5e1;
+      text-align: center;
+      padding: 10px;
+    }
+    #pdfCanvas {
       background: #fff;
-      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      max-width: 100%;
+      height: auto;
+      touch-action: none;
+      cursor: grab;
+    }
+    #pdfCanvas:active { cursor: grabbing; }
+
+    .info-section {
+      margin-top: 22px;
+      background: #fff;
+      padding: 16px 18px;
       border-radius: 10px;
       border: 1px solid var(--border);
       border-left: 4px solid var(--primary);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: #475569;
     }
-    .info-section h3 { color: #0f172a; font-size: 1.1rem; margin-bottom: 4px; }
-    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.88rem; }
+    footer { text-align: center; padding: 18px; color: var(--muted); font-size: 0.86rem; }
   </style>
 </head>
 <body>
@@ -246,8 +268,8 @@
 
     <!-- 1. EDIT PDF -->
     <div id="edit" class="card active">
-      <h2>PDF एडिट करें (टेक्स्ट, तारीख या सिग्नेचर जोड़ें)</h2>
-      <p class="desc">फाइल चुनें, ऊपर से टेक्स्ट या सिग्नेचर सेट करें और पेज पर जहाँ लगाना हो वहाँ क्लिक करें।</p>
+      <h2>PDF एडिट करें (हिंदी/मराठी/English टेक्स्ट, Whiteout और सिग्नेचर)</h2>
+      <p class="desc">PDF चुनें, ऊपर से टेक्स्ट या सिग्नेचर जोड़ें, और पेज पर उंगली या माउस से खिसकाकर सही जगह पर रखें।</p>
 
       <label class="sober-upload">
         <span class="upload-label-text" id="editFileLabel">कोई PDF फाइल नहीं चुनी गई है...</span>
@@ -256,9 +278,9 @@
       </label>
 
       <div id="editorArea" style="display:none;">
-        <div class="editor-controls">
+        <div class="editor-toolbar">
           <div>
-            <label>मोड (Action):</label>
+            <label>क्या जोड़ना है:</label>
             <select id="editMode" onchange="toggleEditInputs()">
               <option value="text">टेक्स्ट लिखें (Text)</option>
               <option value="whiteout">सफेद पट्टी (Whiteout)</option>
@@ -266,8 +288,8 @@
             </select>
           </div>
           <div id="textInputBox">
-            <label>टेक्स्ट लिखें:</label>
-            <input type="text" id="overlayText" placeholder="नाम या तारीख लिखें" value="Approved">
+            <label>टेक्स्ट (हिंदी/मराठी/Eng):</label>
+            <input type="text" id="overlayText" placeholder="यहाँ लिखें..." value="Approved">
           </div>
           <div id="imgInputBox" style="display:none;">
             <label>सिग्नेचर/फोटो चुनें:</label>
@@ -275,19 +297,28 @@
           </div>
           <div>
             <label>रंग (Color):</label>
-            <input type="color" id="textColor" value="#000000" style="height:36px;">
+            <input type="color" id="textColor" value="#000000" style="height:34px;">
           </div>
           <div>
-            <label>साइज (Size):</label>
-            <input type="number" id="textSize" value="18" min="8" max="72">
+            <label>साइज / चौड़ाई: <span id="sizeVal">20</span></label>
+            <input type="range" id="textSize" value="20" min="10" max="80" oninput="updateSelectedSize(this.value)">
           </div>
+          <button class="add-item-btn" onclick="addNewAnnotation()">+ पेज पर जोड़ें</button>
+        </div>
+
+        <div class="hint-bar">
+          💡 पेज पर किसी भी टेक्स्ट या सिग्नेचर को <strong>टच करके खिसकाएं (Drag)</strong>। नीला बॉर्डर चुने हुए आइटम को दिखाता है।
         </div>
 
         <div class="page-nav">
-          <button class="small-btn" onclick="changeEditPage(-1)">◀ पिछला</button>
-          <span id="pageIndicator" style="font-weight:700; font-size:0.95rem;">पेज 1 / 1</span>
-          <button class="small-btn" onclick="changeEditPage(1)">अगला ▶</button>
-          <button class="small-btn danger" onclick="undoLastEdit()">Undo</button>
+          <div>
+            <button class="small-btn" onclick="changeEditPage(-1)">◀ पिछला</button>
+            <span id="pageIndicator" style="font-weight:700; margin:0 8px;">पेज 1 / 1</span>
+            <button class="small-btn" onclick="changeEditPage(1)">अगला ▶</button>
+          </div>
+          <div>
+            <button class="small-btn danger" onclick="deleteSelected()">चुना हुआ हटाएं</button>
+          </div>
         </div>
 
         <div class="canvas-wrapper">
@@ -353,13 +384,13 @@
 
     <div class="info-section">
       <h3>डेटा सुरक्षा की गारंटी</h3>
-      <p>आपकी कोई भी फाइल इंटरनेट या किसी सर्वर पर अपलोड नहीं होती। एडिटिंग, मर्जिंग और पेज निकालने का पूरा काम आपके डिवाइस के ब्राउज़र में ही सुरक्षित रूप से होता है।</p>
+      <p>आपकी कोई भी फाइल किसी सर्वर पर अपलोड नहीं होती। एडिटिंग, मर्जिंग और पेज निकालने का पूरा काम आपके डिवाइस के ब्राउज़र में ही सुरक्षित रूप से होता है।</p>
     </div>
   </div>
 
   <footer>© 2026 SafePDF Studio | 100% Client-Side Privacy-First PDF Tools</footer>
     <script>
-    const { PDFDocument, rgb, StandardFonts } = PDFLib;
+    const { PDFDocument, rgb } = PDFLib;
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
     function switchTab(tabId, btn) {
@@ -372,11 +403,8 @@
     function updateLabel(inputId, labelId) {
       const files = document.getElementById(inputId).files;
       const label = document.getElementById(labelId);
-      if (files.length === 1) {
-        label.innerText = files[0].name;
-      } else if (files.length > 1) {
-        label.innerText = `${files.length} फाइलें चुनी गई हैं`;
-      }
+      if (files.length === 1) label.innerText = files[0].name;
+      else if (files.length > 1) label.innerText = `${files.length} फाइलें चुनी गई हैं`;
     }
 
     function showFiles(inputId, listId) {
@@ -393,14 +421,21 @@
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = filename;
+      document.body.appendChild(link);
       link.click();
+      document.body.removeChild(link);
     }
 
-    let editPdfBytes = null;
+    // ================= PRO EDIT PDF ENGINE =================
+    let rawPdfUint8 = null;
     let pdfJsDoc = null;
     let currentEditPage = 1;
     let totalEditPages = 1;
-    let annotations = [];
+    let basePageImage = null; // Cached rendered PDF page
+    let annotations = []; // { id, page, type, x, y, w, h, text, color, size, imgObj, imgDataUrl }
+    let selectedId = null;
+    let isDragging = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
 
     function toggleEditInputs() {
       const mode = document.getElementById('editMode').value;
@@ -411,78 +446,104 @@
     async function loadPdfForEdit() {
       const file = document.getElementById('editInput').files[0];
       if (!file) return;
-      editPdfBytes = await file.arrayBuffer();
-      const loadingTask = pdfjsLib.getDocument({ data: editPdfBytes.slice(0) });
-      pdfJsDoc = await loadingTask.promise;
-      totalEditPages = pdfJsDoc.numPages;
-      currentEditPage = 1;
-      annotations = [];
-      document.getElementById('editorArea').style.display = 'block';
-      renderEditPage();
+      const status = document.getElementById('editStatus');
+      status.innerText = 'PDF लोड हो रही है...';
+      try {
+        const buffer = await file.arrayBuffer();
+        rawPdfUint8 = new Uint8Array(buffer); // Safe master copy
+        const pdfJsCopy = rawPdfUint8.slice(); // Separate copy for PDF.js
+
+        pdfJsDoc = await pdfjsLib.getDocument({ data: pdfJsCopy }).promise;
+        totalEditPages = pdfJsDoc.numPages;
+        currentEditPage = 1;
+        annotations = [];
+        selectedId = null;
+        document.getElementById('editorArea').style.display = 'block';
+        status.innerText = '';
+        await renderBasePage();
+      } catch (err) {
+        status.innerText = 'त्रुटि: यह PDF पासवर्ड प्रोटेक्टेड हो सकती है।';
+      }
     }
 
-    async function renderEditPage() {
+    async function renderBasePage() {
       const page = await pdfJsDoc.getPage(currentEditPage);
-      const viewport = page.getViewport({ scale: 1.4 });
+      const viewport = page.getViewport({ scale: 1.5 });
       const canvas = document.getElementById('pdfCanvas');
-      const ctx = canvas.getContext('2d');
       canvas.width = viewport.width;
       canvas.height = viewport.height;
 
       document.getElementById('pageIndicator').innerText = `पेज ${currentEditPage} / ${totalEditPages}`;
-      await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+      const offCanvas = document.createElement('canvas');
+      offCanvas.width = viewport.width;
+      offCanvas.height = viewport.height;
+      await page.render({ canvasContext: offCanvas.getContext('2d'), viewport: viewport }).promise;
+      basePageImage = offCanvas;
+      redrawCanvas();
+    }
+
+    function redrawCanvas() {
+      const canvas = document.getElementById('pdfCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (basePageImage) ctx.drawImage(basePageImage, 0, 0);
 
       for (const ann of annotations) {
         if (ann.page !== currentEditPage) continue;
-        const x = ann.xRatio * canvas.width;
-        const y = ann.yRatio * canvas.height;
+
         if (ann.type === 'text') {
+          const fontSize = ann.size * 1.5;
+          ctx.font = `bold ${fontSize}px 'Mukta', sans-serif`;
+          const metrics = ctx.measureText(ann.text);
+          ann.w = metrics.width + 12;
+          ann.h = fontSize * 1.25;
           ctx.fillStyle = ann.color;
-          ctx.font = `bold ${ann.size * 1.4}px sans-serif`;
-          ctx.fillText(ann.text, x, y);
+          ctx.textBaseline = 'top';
+          ctx.fillText(ann.text, ann.x + 6, ann.y + 4);
         } else if (ann.type === 'whiteout') {
+          ann.w = ann.size * 7;
+          ann.h = ann.size * 1.6;
           ctx.fillStyle = '#ffffff';
-          ctx.fillRect(x - 10, y - (ann.size * 1.2), ann.size * 8, ann.size * 1.8);
+          ctx.fillRect(ann.x, ann.y, ann.w, ann.h);
           ctx.strokeStyle = '#cbd5e1';
-          ctx.strokeRect(x - 10, y - (ann.size * 1.2), ann.size * 8, ann.size * 1.8);
+          ctx.strokeRect(ann.x, ann.y, ann.w, ann.h);
         } else if (ann.type === 'image' && ann.imgObj) {
-          const w = ann.size * 6;
-          const h = (ann.imgObj.height / ann.imgObj.width) * w;
-          ctx.drawImage(ann.imgObj, x, y - h / 2, w, h);
+          ann.w = ann.size * 5;
+          ann.h = (ann.imgObj.height / ann.imgObj.width) * ann.w;
+          ctx.drawImage(ann.imgObj, ann.x, ann.y, ann.w, ann.h);
+        }
+
+        if (ann.id === selectedId) {
+          ctx.strokeStyle = '#0388fc';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 3]);
+          ctx.strokeRect(ann.x - 2, ann.y - 2, ann.w + 4, ann.h + 4);
+          ctx.setLineDash([]);
         }
       }
     }
 
-    function changeEditPage(delta) {
-      const next = currentEditPage + delta;
-      if (next >= 1 && next <= totalEditPages) {
-        currentEditPage = next;
-        renderEditPage();
-      }
-    }
-
-    function undoLastEdit() {
-      annotations.pop();
-      renderEditPage();
-    }
-
-    document.getElementById('pdfCanvas').addEventListener('click', function (e) {
-      const rect = this.getBoundingClientRect();
-      const xRatio = (e.clientX - rect.left) / rect.width;
-      const yRatio = (e.clientY - rect.top) / rect.height;
-
+    function addNewAnnotation() {
+      const canvas = document.getElementById('pdfCanvas');
       const mode = document.getElementById('editMode').value;
       const color = document.getElementById('textColor').value;
-      const size = parseInt(document.getElementById('textSize').value) || 18;
+      const size = parseInt(document.getElementById('textSize').value) || 20;
+      const startX = canvas.width * 0.25;
+      const startY = canvas.height * 0.25;
 
       if (mode === 'text') {
-        const text = document.getElementById('overlayText').value;
-        if (!text) return alert('पहले ऊपर बॉक्स में टेक्स्ट लिखें!');
-        annotations.push({ page: currentEditPage, type: 'text', xRatio, yRatio, text, color, size });
-        renderEditPage();
+        const text = document.getElementById('overlayText').value.trim();
+        if (!text) return alert('कृपया पहले टेक्स्ट लिखें!');
+        const id = Date.now();
+        annotations.push({ id, page: currentEditPage, type: 'text', x: startX, y: startY, w: 100, h: 30, text, color, size });
+        selectedId = id;
+        redrawCanvas();
       } else if (mode === 'whiteout') {
-        annotations.push({ page: currentEditPage, type: 'whiteout', xRatio, yRatio, size });
-        renderEditPage();
+        const id = Date.now();
+        annotations.push({ id, page: currentEditPage, type: 'whiteout', x: startX, y: startY, w: size * 7, h: size * 1.6, size });
+        selectedId = id;
+        redrawCanvas();
       } else if (mode === 'image') {
         const sigFile = document.getElementById('sigInput').files[0];
         if (!sigFile) return alert('पहले सिग्नेचर या फोटो चुनें!');
@@ -490,59 +551,153 @@
         reader.onload = function (ev) {
           const img = new Image();
           img.onload = function () {
-            annotations.push({
-              page: currentEditPage, type: 'image', xRatio, yRatio, size,
-              imgDataUrl: ev.target.result, imgType: sigFile.type, imgObj: img
-            });
-            renderEditPage();
+            const id = Date.now();
+            annotations.push({ id, page: currentEditPage, type: 'image', x: startX, y: startY, w: 100, h: 50, size, imgObj: img, imgDataUrl: ev.target.result });
+            selectedId = id;
+            redrawCanvas();
           };
           img.src = ev.target.result;
         };
         reader.readAsDataURL(sigFile);
       }
+    }
+
+    function updateSelectedSize(val) {
+      document.getElementById('sizeVal').innerText = val;
+      if (!selectedId) return;
+      const item = annotations.find(a => a.id === selectedId);
+      if (item) {
+        item.size = parseInt(val);
+        redrawCanvas();
+      }
+    }
+
+    function deleteSelected() {
+      if (!selectedId) return alert('हटाने के लिए पहले पेज पर किसी आइटम को टच करें।');
+      annotations = annotations.filter(a => a.id !== selectedId);
+      selectedId = null;
+      redrawCanvas();
+    }
+
+    async function changeEditPage(delta) {
+      const next = currentEditPage + delta;
+      if (next >= 1 && next <= totalEditPages) {
+        currentEditPage = next;
+        selectedId = null;
+        await renderBasePage();
+      }
+    }
+
+    // Pointer Events for Smooth Mobile Touch & Mouse Dragging
+    const pdfCanvas = document.getElementById('pdfCanvas');
+    function getCanvasCoords(e) {
+      const rect = pdfCanvas.getBoundingClientRect();
+      const scaleX = pdfCanvas.width / rect.width;
+      const scaleY = pdfCanvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    pdfCanvas.addEventListener('pointerdown', (e) => {
+      const pos = getCanvasCoords(e);
+      let hit = null;
+      for (let i = annotations.length - 1; i >= 0; i--) {
+        const a = annotations[i];
+        if (a.page === currentEditPage && pos.x >= a.x - 10 && pos.x <= a.x + a.w + 10 && pos.y >= a.y - 10 && pos.y <= a.y + a.h + 10) {
+          hit = a;
+          break;
+        }
+      }
+      if (hit) {
+        selectedId = hit.id;
+        isDragging = true;
+        dragOffsetX = pos.x - hit.x;
+        dragOffsetY = pos.y - hit.y;
+        document.getElementById('textSize').value = hit.size;
+        document.getElementById('sizeVal').innerText = hit.size;
+        pdfCanvas.setPointerCapture(e.pointerId);
+      } else {
+        selectedId = null;
+      }
+      redrawCanvas();
     });
 
-    function hexToRgb(hex) {
-      const r = parseInt(hex.slice(1, 3), 16) / 255;
-      const g = parseInt(hex.slice(3, 5), 16) / 255;
-      const b = parseInt(hex.slice(5, 7), 16) / 255;
-      return rgb(r, g, b);
+    pdfCanvas.addEventListener('pointermove', (e) => {
+      if (!isDragging || !selectedId) return;
+      const pos = getCanvasCoords(e);
+      const item = annotations.find(a => a.id === selectedId);
+      if (item) {
+        item.x = pos.x - dragOffsetX;
+        item.y = pos.y - dragOffsetY;
+        redrawCanvas();
+      }
+    });
+
+    pdfCanvas.addEventListener('pointerup', () => { isDragging = false; });
+
+    // Render Unicode/Hindi/Marathi text as crisp high-DPI PNG for PDF embedding
+    function textToPngDataUrl(text, color, size) {
+      const scale = 3;
+      const fontSize = size * 1.5 * scale;
+      const c = document.createElement('canvas');
+      const ctx = c.getContext('2d');
+      ctx.font = `bold ${fontSize}px 'Mukta', sans-serif`;
+      const width = Math.ceil(ctx.measureText(text).width + 24);
+      const height = Math.ceil(fontSize * 1.4);
+      c.width = width;
+      c.height = height;
+      ctx.font = `bold ${fontSize}px 'Mukta', sans-serif`;
+      ctx.fillStyle = color;
+      ctx.textBaseline = 'top';
+      ctx.fillText(text, 12, 8);
+      return c.toDataURL('image/png');
     }
 
     async function saveEditedPDF() {
-      if (!editPdfBytes) return;
+      if (!rawPdfUint8) return;
       const status = document.getElementById('editStatus');
-      status.innerText = 'PDF सेव हो रही है...';
+      status.innerText = 'PDF तैयार हो रही है...';
       try {
-        const pdfDoc = await PDFDocument.load(editPdfBytes);
-        const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+        const pdfDoc = await PDFDocument.load(rawPdfUint8.slice());
         const pages = pdfDoc.getPages();
+        const canvas = document.getElementById('pdfCanvas');
 
         for (const ann of annotations) {
           const page = pages[ann.page - 1];
           const { width, height } = page.getSize();
-          const pdfX = ann.xRatio * width;
-          const pdfY = height - (ann.yRatio * height);
+          const scaleX = width / canvas.width;
+          const scaleY = height / canvas.height;
 
-          if (ann.type === 'text') {
-            page.drawText(ann.text, { x: pdfX, y: pdfY, size: ann.size, font: font, color: hexToRgb(ann.color) });
-          } else if (ann.type === 'whiteout') {
-            page.drawRectangle({ x: pdfX - 8, y: pdfY - (ann.size * 0.4), width: ann.size * 5.8, height: ann.size * 1.3, color: rgb(1, 1, 1) });
+          const pdfX = ann.x * scaleX;
+          const pdfW = ann.w * scaleX;
+          const pdfH = ann.h * scaleY;
+          const pdfY = height - (ann.y * scaleY) - pdfH;
+
+          if (ann.type === 'whiteout') {
+            page.drawRectangle({ x: pdfX, y: pdfY, width: pdfW, height: pdfH, color: rgb(1, 1, 1) });
+          } else if (ann.type === 'text') {
+            const pngUrl = textToPngDataUrl(ann.text, ann.color, ann.size);
+            const pngImg = await pdfDoc.embedPng(pngUrl);
+            page.drawImage(pngImg, { x: pdfX, y: pdfY, width: pdfW, height: pdfH });
           } else if (ann.type === 'image') {
-            let embeddedImg = (ann.imgType === 'image/png') ? await pdfDoc.embedPng(ann.imgDataUrl) : await pdfDoc.embedJpg(ann.imgDataUrl);
-            const w = ann.size * 4.3;
-            const h = (embeddedImg.height / embeddedImg.width) * w;
-            page.drawImage(embeddedImg, { x: pdfX, y: pdfY - h / 2, width: w, height: h });
+            const embeddedImg = ann.imgDataUrl.startsWith('data:image/png')
+              ? await pdfDoc.embedPng(ann.imgDataUrl)
+              : await pdfDoc.embedJpg(ann.imgDataUrl);
+            page.drawImage(embeddedImg, { x: pdfX, y: pdfY, width: pdfW, height: pdfH });
           }
         }
 
-        downloadBlob(await pdfDoc.save(), 'Edited_SafePDF.pdf');
-        status.innerText = 'एडिट की हुई PDF डाउनलोड हो गई है।';
+        const outBytes = await pdfDoc.save();
+        downloadBlob(outBytes, 'Edited_SafePDF.pdf');
+        status.innerText = 'एडिट की हुई PDF डाउनलोड हो गई है!';
       } catch (err) {
-        status.innerText = 'त्रुटि: कृपया केवल अंग्रेजी अक्षर/अंक या सिग्नेचर का उपयोग करें।';
+        status.innerText = 'त्रुटि: ' + err.message;
       }
     }
 
+    // ================= MERGE PDF =================
     async function mergePDFs() {
       const files = document.getElementById('mergeInput').files;
       const status = document.getElementById('mergeStatus');
@@ -560,6 +715,7 @@
       } catch (e) { status.innerText = 'त्रुटि: फाइल पासवर्ड प्रोटेक्टेड हो सकती है।'; }
     }
 
+    // ================= EXTRACT PAGES =================
     async function loadPdfPageCount() {
       const file = document.getElementById('extractInput').files[0];
       const listDiv = document.getElementById('extractList');
@@ -598,6 +754,7 @@
       } catch (e) { status.innerText = 'त्रुटि हुई।'; }
     }
 
+    // ================= IMAGES TO PDF =================
     async function imagesToPDF() {
       const files = document.getElementById('imgInput').files;
       const status = document.getElementById('imgStatus');
